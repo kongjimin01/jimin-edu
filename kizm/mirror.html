@@ -13,7 +13,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4JKMGP6XNZ');</script>
 </head>
 <body>
-<nav aria-label="페이지 메뉴"><div class="wrap"><b><a href="index.html">공지민</a></b><div class="links scroll"><a href="index.html">소개</a><a href="mirror.html" aria-current="page">거울 프로젝트</a><a href="tree.html">나무 프로젝트</a><a href="tissue.html">휴지 프로젝트</a><a href="works.html">개발물</a><a href="digital.html">디지털 기획</a><a href="plan.html">입사 후 계획</a></div></div></nav>
+<nav aria-label="페이지 메뉴"><div class="wrap"><b><a href="index.html">공지민</a></b><div class="links scroll"><a href="index.html">소개</a><span class="grp past"><i>지나온 길</i><a href="mirror.html" aria-current="page">거울 프로젝트</a><a href="tree.html">나무 프로젝트</a><a href="tissue.html">휴지 프로젝트</a><a href="works.html">개발물</a></span><span class="grp ahead"><i>나아갈 길</i><a href="digital.html">디지털 기획</a><a href="plan.html">입사 후 계획</a></span></div></div></nav>
 <style>
 #mirror{--mbg:#0b1f19;--mink:#eaf4ef;--ice:#bfe6ee;--hot:#ff8a5c;--gold:#f2c04e;background:radial-gradient(1200px 600px at 85% 0%,#17463a 0%,transparent 60%),radial-gradient(900px 500px at 0% 100%,#123a4a 0%,transparent 60%),var(--mbg);color:var(--mink);position:relative;overflow:hidden;padding-bottom:clamp(64px,9vw,120px)}
 #mirror .kick{color:var(--hot)}
@@ -35,7 +35,12 @@
 @media(max-width:560px){.msub span{white-space:normal}}
 .msub b{color:var(--gold)}
 .kal{max-width:460px;margin-inline:auto;width:100%}
-.kalw{position:relative;aspect-ratio:1}
+.kalw{position:relative;aspect-ratio:1;margin-top:11%}
+.karc{position:absolute;inset:-14%;width:128%;height:128%;pointer-events:none;overflow:visible}
+.karc .hit,.karc #kknob{pointer-events:stroke;cursor:grab;touch-action:none}
+.karc #kknob{pointer-events:all;filter:drop-shadow(0 0 3px rgba(191,230,238,.7))}
+.karc .kar{font-size:4.6px;fill:#bfe6ee;opacity:.8;pointer-events:none}
+.karc.on .trk{opacity:1}
 .kalw canvas{width:100%;height:100%;border-radius:50%;display:block;cursor:grab;touch-action:none;box-shadow:0 0 0 10px rgba(191,230,238,.08),0 0 0 22px rgba(191,230,238,.04),0 40px 90px rgba(0,0,0,.45)}
 .kalw canvas:active{cursor:grabbing}
 .kalw::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.3),transparent 40%);pointer-events:none}
@@ -43,16 +48,22 @@
 .kbtn{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
 .kbtn button{border:1px solid rgba(191,230,238,.35);background:rgba(191,230,238,.08);color:var(--mink);border-radius:999px;padding:9px 16px;min-height:42px;font-size:15px}
 .kbtn button:hover{background:rgba(191,230,238,.18)}
+.kbtn #kAdd{background:linear-gradient(135deg,#ff8a5c,#f2c04e);color:#0b1f19;border-color:transparent;font-weight:800;animation:nudge 3.6s ease-in-out infinite}
+.kbtn #kShake{background:linear-gradient(135deg,#bfe6ee,#7fd1a8);color:#0b1f19;border-color:transparent;font-weight:800;animation:nudge 3.6s ease-in-out .5s infinite}
+.kbtn #kAdd:hover,.kbtn #kShake:hover{filter:brightness(1.08);animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.kbtn button{animation:none!important}}
 .kal small{display:block;text-align:center;margin-top:12px;font-size:13.5px;opacity:.7}
 .role{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(48px,6vw,72px);background:rgba(191,230,238,.18);border-radius:18px;overflow:hidden}
 .role div{background:rgba(11,31,25,.94);padding:24px 22px;display:flex;flex-direction:column;gap:8px}
 .role b{font-size:13px;color:var(--hot)}
-.role h4{margin:0;font-size:clamp(19px,1.9vw,22px);line-height:1.3;color:#fff}
+.role strong{font-size:clamp(38px,4.6vw,56px);font-weight:900;line-height:1.05;color:var(--ice);letter-spacing:-.02em}
+.role strong small{font-size:.42em;font-weight:800;margin-left:2px}
+.role span{font-size:15px;opacity:.85}
 .role p{margin:0;font-size:14.5px;line-height:1.65;opacity:.78}
 @media(max-width:1100px){.role{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .role em{font-style:normal;color:var(--ice);font-weight:700}
 @media(max-width:900px){.mo{grid-template-columns:minmax(0,1fr)}.kal{max-width:340px}.role{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.role{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.kal{max-width:290px}.role div{padding:18px 16px}}
 </style>
 <section id="mirror"><div class="wrap">
 <div class="mo">
@@ -64,30 +75,44 @@
 <p class="mmeta"><span>2026.9.28 – 11.7</span><span>만 3세 참반</span><span>주제 선정부터 전시까지 직접 기획·운영</span></p>
 </div>
 <div class="kal rv">
-<div class="kalw"><canvas id="kal" width="720" height="720" aria-label="손가락이나 마우스로 돌려 보는 만화경"></canvas><span class="tip try" id="kalTip">직접 돌려 보세요</span></div>
+<div class="kalw"><canvas id="kal" width="720" height="720" aria-label="손가락이나 마우스로 돌려 보는 만화경"></canvas><svg class="karc" id="karc" viewBox="0 0 100 100" aria-hidden="true">
+<defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#bfe6ee"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs>
+<path d="M10.16 27.00 A46 46 0 0 1 89.84 27.00" class="trk" fill="none" stroke="url(#kg)" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+<path d="M10.16 27.00 A46 46 0 0 1 89.84 27.00" class="hit" fill="none" stroke="transparent" stroke-width="12" stroke-linecap="round"/>
+<text x="6.25" y="37.39" text-anchor="middle" class="kar">↺</text><text x="93.75" y="37.39" text-anchor="middle" class="kar">↻</text>
+<g id="kknob" transform="translate(50.00 4.00)"><circle r="3.4" fill="#0b1f19" stroke="#bfe6ee" stroke-width="1"/><circle r="1.4" fill="#ff8a5c"/></g>
+</svg><span class="tip try" id="kalTip">손잡이를 밀어 돌려 보세요</span></div>
 <div class="kbtn"><button type="button" id="kAdd">색 조각 넣기</button><button type="button" id="kShake">흔들기</button><button type="button" id="kReset">처음으로</button></div>
 <small>어린이들이 안전거울을 활용해 만든 만화경의 예시.</small>
 </div>
 </div>
 <div class="role rv" aria-label="이 프로젝트에서 맡은 일">
-<div><b>분석</b><h4>주제 선정과 목표 설계</h4><p>자발적 탐색에서 주제를 찾고<br>목표 <em>4가지</em>를 세웠습니다.</p></div>
-<div><b>설계</b><h4>주제망과 질문 목록</h4><p>주제망 <em>8갈래</em>, 질문 <em>11개</em>를<br>모았습니다.</p></div>
-<div><b>운영</b><h4>전개 활동과 자료 구성</h4><p><em>29일</em> 동안 전개 활동 <em>38개</em>를<br>일곱 개의 큰 갈래로 나누어<br>운영했습니다.</p></div>
-<div><b>평가</b><h4>표상 비교와 전시</h4><p>1·2차 표상으로 어린이들이<br>생각의 변화를 확인했습니다.<br>작품 전시로 활동을 마무리하고<br>가정과 연계했습니다.</p></div>
+<div><b>분석</b><strong>4<small>가지</small></strong><span>탐구 목표</span></div>
+<div><b>설계</b><strong>8<small>갈래</small> · 11<small>개</small></strong><span>주제망 · 어린이 질문</span></div>
+<div><b>운영</b><strong>38<small>개</small></strong><span>29일 · 일곱 갈래 활동</span></div>
+<div><b>평가</b><strong>1<small>차</small>→2<small>차</small></strong><span>표상 비교 · 작품 전시</span></div>
 </div>
 </div>
 
 <style>
 .ana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-.goal4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.goal4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-self:center}
+.goal4 span{display:flex;align-items:center;justify-content:center;min-height:84px;border-radius:999px;background:radial-gradient(circle at 30% 25%,rgba(191,230,238,.28),rgba(191,230,238,.06));border:1px solid rgba(191,230,238,.35);font-size:clamp(18px,2vw,22px);font-weight:800;color:#fff}
 .goal4 div{border-top:2px solid var(--ice);padding-top:12px;font-size:15px;opacity:.9}
 .goal4 b{display:block;color:var(--ice);font-size:13px;margin-bottom:2px}
 .obs{margin-top:56px}
 .obs h4{font-size:clamp(22px,2.4vw,26px);color:#fff;margin:0 0 6px}
 .obs .oi{opacity:.75;font-size:15.5px;margin:0 0 22px}
-.oc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.oc article{background:rgba(191,230,238,.06);border:1px solid rgba(191,230,238,.18);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px}
-.oc q{font-size:clamp(19px,1.9vw,22px);font-weight:800;color:#fff;line-height:1.45;quotes:"“" "”";min-height:2.9em}
+.oc{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:860px}
+.oc article{background:rgba(191,230,238,.06);border:1px solid rgba(191,230,238,.18);border-radius:18px;padding:14px;display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto;column-gap:22px;row-gap:8px;align-content:center}
+.oc article img{grid-row:1/3}
+.oc article q{align-self:end;min-height:0!important}
+.oc article .to{align-self:start}
+@media(max-width:520px){.oc article{grid-template-columns:120px minmax(0,1fr);column-gap:14px}}
+.oc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.oc q{padding:0}
+.oc .to{padding:0;font-weight:800;color:var(--hot);font-size:15px}
+.oc q{font-size:clamp(17px,2vw,21px);font-weight:800;color:#fff;line-height:1.45;quotes:"“" "”";min-height:2.9em}
 @media(max-width:900px){.oc q{min-height:0}}
 .oc dl{margin:0;display:grid;gap:12px;border-top:1px solid rgba(191,230,238,.18);padding-top:16px}
 .oc dt{font-size:12.5px;font-weight:800;color:var(--ice);margin-bottom:2px}
@@ -104,22 +129,17 @@
 <h3 class="mh3">생활도구에서 탐구 대상으로</h3>
 <p style="opacity:.8">복도 거울 앞에서 되풀이된 어린이들의 탐색을<br><b style="color:var(--gold)">직접 바꿔 볼 수 있는 탐구 변인</b>으로 설계했습니다.</p>
 </div>
-<div class="goal4 rv">
-<div><b>탐색</b>여러 방법으로 거울의 생김새와 특성을 알아본다.</div>
-<div><b>빛과 반사</b>모습이 비치는 원리인 빛과 반사의 관계를 경험한다.</div>
-<div><b>관찰·비교</b>거울의 위치와 종류에 따라 달라지는 상을 비교한다.</div>
-<div><b>태도</b>거울의 쓰임을 알고 안전하고 소중하게 다룬다.</div>
-</div>
+<div class="goal4 rv" aria-label="탐구 목표 네 가지"><span>탐색</span><span>빛과 반사</span><span>관찰·비교</span><span>태도</span></div>
 </div>
 <div class="obs">
 <h4 class="rv">어린이의 말에서 찾은 탐구 방향</h4>
-<p class="oi rv">어린이의 말에서 발견을 읽고, 그 발견을 활동으로 이었습니다.</p>
 <div class="oc">
-<article class="rv"><q>내가 웃으니까 거울 속 나도 웃어요.</q><dl><div><dt>어린이가 발견한 것</dt><dd>거울 속 내가 나를 그대로 따라 한다</dd></div><div><dt>발견을 기반으로 설계한 탐구</dt><dd><b>2장 나를 비추다</b><br>표정 따라 하기, 친구의 거울이 되어주기</dd></div></dl></article>
-<article class="rv"><q>내 뒤에 있는 친구도 여기 보여요.</q><dl><div><dt>어린이가 발견한 것</dt><dd>거울에는 나뿐 아니라 주변도 비친다</dd></div><div><dt>발견을 기반으로 설계한 탐구</dt><dd><b>3장 세상을 비추다</b><br>하늘과 교실 비추기, 거울 길 찾기</dd></div></dl></article>
-<article class="rv"><q>거울 사이에 들어가면 내가 왜 또 나와요?</q><dl><div><dt>어린이가 발견한 것</dt><dd>거울 두 개 사이에서는 내가 여러 명으로 보인다</dd></div><div><dt>발견을 기반으로 설계한 탐구</dt><dd><b>6장 거울을 겹치다</b><br>거울 두 개 놀이, 만화경 만들기</dd></div></dl></article>
+<article class="rv"><img src="assets/mirror/a11.jpg" alt="표정을 따라 하는 어린이들, 얼굴은 모자이크" loading="lazy"><q>내가 웃으니까 거울 속 나도 웃어요.</q><span class="to">→ 2장 나를 비추다</span></article>
+<article class="rv"><img src="assets/mirror/a15.jpg" alt="거울로 주변을 비춰 보는 어린이들, 얼굴은 모자이크" loading="lazy"><q>내 뒤에 있는 친구도 여기 보여요.</q><span class="to">→ 3장 세상을 비추다</span></article>
+<article class="rv"><img src="assets/mirror/a32.jpg" alt="거울 두 장 사이를 들여다보는 어린이들, 얼굴은 모자이크" loading="lazy"><q>거울 사이에 들어가면 내가 왜 또 나와요?</q><span class="to">→ 6장 거울을 겹치다</span></article>
 </div>
 </div>
+
 </div>
 
 <style>
@@ -139,7 +159,6 @@
 <div class="rv">
 <div class="kick">설계 · 교사용 주제망</div>
 <h3 class="mh3">여덟 갈래의 탐구 지도</h3>
-<p style="opacity:.8">활동을 짜기 전, 어린이들이 만날 개념을 여덟 갈래로 미리 그렸습니다.</p>
 <div class="cats"><span><i>1</i>거울에서 보이는 것</span><span><i>2</i>거울의 종류</span><span><i>3</i>거울의 특징</span><span><i>4</i>거울과 빛</span><span><i>5</i>거울 놀이</span><span><i>6</i>거울과 생활</span><span><i>7</i>거울의 변화</span><span><i>8</i>거울과 안전</span></div>
 </div>
 </div>
@@ -186,7 +205,8 @@
 .ch.in::before{background:var(--ice);box-shadow:0 0 0 6px rgba(191,230,238,.18)}
 .ch b.no{font-size:13px;color:var(--hot);font-weight:800;line-height:1.6}
 .ch h4{font-size:clamp(22px,2.6vw,28px);margin:2px 0 8px;line-height:1.25;color:#fff}
-.ch p.d{opacity:.78;font-size:15.5px;margin:0}
+.ch .th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ch .th img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;border:1px solid rgba(191,230,238,.2)}
 .ch ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px}
 .ch li button{font:inherit;font-size:14px;background:rgba(191,230,238,.09);border:1px solid rgba(191,230,238,.22);color:var(--mink);border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .ch li button:hover,.ch li button[aria-expanded=true]{background:var(--ice);color:#0b1f19;border-color:var(--ice);transform:translateY(-2px)}
@@ -276,7 +296,9 @@
 </div>
 
 <style>
-.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.tr{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;text-align:center;max-width:820px;margin-inline:auto}
+.tr .kick{justify-content:center}
+.tr blockquote{font-size:clamp(24px,3vw,34px)!important}
 .tr blockquote{margin:0;font-size:clamp(20px,2.3vw,25px);font-weight:800;line-height:1.45;color:#fff}
 .tr blockquote span{color:var(--gold)}
 .tr cite{display:block;font-style:normal;margin-top:14px;opacity:.7;font-size:15px}
@@ -294,12 +316,6 @@
 <h3 class="mh3">답을 주기보다 기다리는 교사</h3>
 <blockquote>정답을 먼저 알려 주기보다<br><span>충분히 보고, 만지고, 시도하며</span><br>스스로 알아가도록 기다렸습니다.</blockquote>
 <a class="todig" href="digital.html">이 프로젝트를 디지털 놀이로 옮긴 시안 보기 ↓</a>
-</div>
-<div class="asks rv">
-<div><small>빛 탐구에서 던진 발문</small>“거울은 그대로 있는데 무엇이 달라졌을까?”</div>
-<div><small>물에 비친 모습을 볼 때</small>“물이 움직일 때와 멈췄을 때 무엇이 다르니?”</div>
-<div><small>반짝이는 물건을 비교할 때</small>“어느 쪽에서 모습이 더 잘 보이니?”</div>
-<div><small>생활 속 거울을 찾을 때</small>“그곳에 거울이 없다면 무엇이 불편할까?”</div>
 </div>
 </div>
 </div>

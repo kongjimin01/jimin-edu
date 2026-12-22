@@ -13,7 +13,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4JKMGP6XNZ');</script>
 </head>
 <body>
-<nav aria-label="페이지 메뉴"><div class="wrap"><b><a href="index.html">공지민</a></b><div class="links scroll"><a href="index.html" aria-current="page">소개</a><a href="mirror.html">거울 프로젝트</a><a href="tree.html">나무 프로젝트</a><a href="tissue.html">휴지 프로젝트</a><a href="works.html">개발물</a><a href="digital.html">디지털 기획</a><a href="plan.html">입사 후 계획</a></div></div></nav>
+<nav aria-label="페이지 메뉴"><div class="wrap"><b><a href="index.html">공지민</a></b><div class="links scroll"><a href="index.html" aria-current="page">소개</a><span class="grp past"><i>지나온 길</i><a href="mirror.html">거울 프로젝트</a><a href="tree.html">나무 프로젝트</a><a href="tissue.html">휴지 프로젝트</a><a href="works.html">개발물</a></span><span class="grp ahead"><i>나아갈 길</i><a href="digital.html">디지털 기획</a><a href="plan.html">입사 후 계획</a></span></div></div></nav>
 <style>
 .hero{background:var(--green);color:var(--on);padding:clamp(44px,6vw,80px) 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
@@ -29,6 +29,8 @@
 .facts span{font-size:14px;opacity:.82}
 .tab{background:#0b2219;border-radius:28px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
 .tab .scr{background:#fff;border-radius:16px;overflow:hidden;position:relative;color:#14261f}
+.tab .sketch{position:absolute;left:0;top:0;width:100%;aspect-ratio:4/3;pointer-events:none;transition:opacity .4s}
+.tab .sketch.off{opacity:0}
 .tab canvas{display:block;width:100%;aspect-ratio:4/3;touch-action:none;cursor:crosshair}
 .tab .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;font-size:14px;background:#eef5ef}
 .tab .bar .bt{flex:1;min-width:140px}
@@ -51,6 +53,17 @@
 <div>
 <div class="tab"><div class="scr">
 <canvas id="heroCv" width="800" height="600" aria-label="왼쪽에 그리면 오른쪽이 거울처럼 그려지는 그리기 판"></canvas>
+<svg class="sketch" id="heroSk" viewBox="0 0 800 600" aria-hidden="true">
+<g fill="none" stroke="#8C9A92" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 0">
+<path id="skp" d="M118 520 C150 492 186 540 222 512 S288 488 330 516" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;1;0;0;1" keyTimes="0;.08;.42;.86;1" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;.08;.42;.82;.9" dur="5s" repeatCount="indefinite"/></path>
+<use href="#skp" transform="matrix(-1 0 0 1 800 0)"/>
+</g>
+<g><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.08;.42;1" calcMode="linear" path="M118 520 C150 492 186 540 222 512 S288 488 330 516"/>
+<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.46;.54;1" dur="5s" repeatCount="indefinite"/>
+<g transform="rotate(-40) scale(1.6)"><path d="M0 0 L10 -6 L10 6 Z" fill="#E8C29A"/><path d="M0 0 L4 -2.4 L4 2.4 Z" fill="#3A3A3A"/><rect x="10" y="-6" width="56" height="12" fill="#F2C04E"/><rect x="10" y="-6" width="56" height="4" fill="#F6D57A"/><rect x="66" y="-6" width="6" height="12" fill="#B9C3BE"/><rect x="72" y="-6" width="12" height="12" rx="3" fill="#EF8FA8"/></g>
+</g>
+<g transform="translate(345 500) scale(1.7)"><path d="M0-14 C2-3 3-2 14 0 C3 2 2 3 0 14 C-2 3-3 2-14 0 C-3-2-2-3 0-14Z" fill="#F2C04E"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.4;0.48;0.58;1" dur="5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values="0.2;0.2;1.2;0.2;0.2" keyTimes="0;0.4;0.48;0.58;1" dur="5s" repeatCount="indefinite"/></path></g><g transform="translate(455 500) scale(1.4)"><path d="M0-14 C2-3 3-2 14 0 C3 2 2 3 0 14 C-2 3-3 2-14 0 C-3-2-2-3 0-14Z" fill="#F2C04E"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.46;0.54;0.64;1" dur="5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values="0.2;0.2;1.2;0.2;0.2" keyTimes="0;0.46;0.54;0.64;1" dur="5s" repeatCount="indefinite"/></path></g><g transform="translate(120 488) scale(1.2)"><path d="M0-14 C2-3 3-2 14 0 C3 2 2 3 0 14 C-2 3-3 2-14 0 C-3-2-2-3 0-14Z" fill="#F2C04E"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.52;0.60;0.70;1" dur="5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values="0.2;0.2;1.2;0.2;0.2" keyTimes="0;0.52;0.60;0.70;1" dur="5s" repeatCount="indefinite"/></path></g>
+</svg>
 <div class="bar"><span class="try">직접 그려 보세요</span><span class="bt">왼쪽에 그리면 오른쪽은 거울이 그려요</span><button id="heroClr" type="button">지우기</button></div>
 </div></div>
 <small>디지털 기획 페이지의 시안 중 하나예요.</small>

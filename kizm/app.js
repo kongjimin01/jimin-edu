@@ -53,8 +53,6 @@ function mirrorPad(cv,opt){
 if($('#gal')){
 /* ---------- 개발물 갤러리 ---------- */
 const works=[
- ['교재 개발 예시','교사용 지도서 · 활동지','거울 활동을 출판 교재 형식으로 정리한 교사용 2쪽과 연령별 활동지 3장','dev-guide.jpg','guide.html'],
- ['디지털 기획 문서','「거울아, 거울아」 스토리보드','기획 개요, 메뉴 구조, 화면별 인터랙션·내레이션·분기를 담은 4쪽 기획서','dev-storyboard.jpg','storyboard.html'],
  ['월간 교육자료','10월 · 거울','거울 동시와 표정 놀이로 일상의 호기심을 탐구로 이은 월안','monthly-10.jpg','10-mosaic.pdf'],
  ['월간 교육자료','9월 · 한가위','추석의 의미와 전통문화를 그림으로 소개한 월안','monthly-09.jpg','09-mosaic.pdf'],
  ['월간 교육자료','8월 · 땅의 자연물','흙과 돌에 대한 관심을 동시와 가정 연계 놀이로 푼 월안','monthly-08.jpg','08-mosaic.pdf'],
@@ -75,7 +73,8 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDef
 }
 if($('#heroCv')){
 /* 히어로: 대칭 나무를 저절로 그려 보여 주기 */
-const hero=mirrorPad($('#heroCv'),{onStart:()=>{demo=false}});
+const hero=mirrorPad($('#heroCv'),{onStart:()=>{demo=false;const k=$('#heroSk');if(k){k.classList.add('off');setTimeout(()=>k.remove(),450)}}});
+if(REDUCE&&$('#heroSk'))$('#heroSk').remove();
 let demo=true;
 {
  const c=400,X=hero.x;
@@ -274,7 +273,7 @@ const chaps=[
  ['거울을 겹치다','거울 두 장 사이를 벌렸다 오므리고, 만화경과 반쪽 그림으로 대칭을 만듭니다.',['13','13-1','13-2','14','14-1'],'하나만 움직였는데 다 움직여요.'],
  ['삶으로 잇다','작품과 공동 공간을 만들고, 생활 속 쓰임과 안전 약속으로 탐구를 마무리합니다.',['15','15-1','16','16-1','16-2','17','18','18-1'],'우리도 거울로 뒤에 있는 장난감을 찾았어요.']
 ];
-$('#tl').innerHTML=chaps.map((c,i)=>`<article class="ch rv"><div><b class="no">${i+1}장 · 활동 ${c[2].length}개</b><h4>${c[0]}</h4><p class="d">${c[1]}</p></div><div><ul>${c[2].map(id=>`<li><button type="button" class="${ACT[id][3]?'ph':''}" data-a="${id}" aria-expanded="false"><i>${id}</i>${ACT[id][0]}</button></li>`).join('')}</ul></div></article>`).join('');
+$('#tl').innerHTML=chaps.map((c,i)=>`<article class="ch rv"><div><b class="no">${i+1}장 · 활동 ${c[2].length}개</b><h4>${c[0]}</h4><div class="th">${c[2].filter(id=>ACT[id][3]).slice(0,3).map(id=>`<img src="assets/mirror/${ACT[id][3]}.jpg" alt="${ACT[id][0]} 활동 사진, 어린이 얼굴은 모자이크" loading="lazy">`).join('')}</div></div><div><ul>${c[2].map(id=>`<li><button type="button" class="${ACT[id][3]?'ph':''}" data-a="${id}" aria-expanded="false"><i>${id}</i>${ACT[id][0]}</button></li>`).join('')}</ul></div></article>`).join('');
 
 
 /* 누리과정 영역 */
@@ -380,6 +379,24 @@ kc.addEventListener('pointermove',e=>{if(!drag)return;const a=kAng(e);let d=a-dr
 const endK=()=>{if(!drag)return;drag=null;if(!reduce2)spin=requestAnimationFrame(coast)};
 kc.addEventListener('pointerup',endK);kc.addEventListener('pointercancel',endK);
 kc.tabIndex=0;kc.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){rot+=(e.key==='ArrowRight'?.12:-.12);kdraw();e.preventDefault()}});
+/* 아크 손잡이: 시계 방향으로 밀면 시계 방향으로 돈다 */
+{
+ const sv=$('#karc'),kn=$('#kknob');
+ if(sv&&kn){
+  const D=Math.PI/180,R=46,MIN=-150*D,MAX=-30*D,MID=-90*D;let ka=null,cur=MID,back=0;
+  const place=a=>{cur=a;kn.setAttribute('transform',`translate(${(50+R*Math.cos(a)).toFixed(2)} ${(50+R*Math.sin(a)).toFixed(2)})`)};
+  const pa=e=>{const r=sv.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};
+  const clamp=a=>{if(a>Math.PI/2)a-=2*Math.PI;return Math.max(MIN,Math.min(MAX,a))};
+  const down=e=>{e.preventDefault();sv.setPointerCapture?.(e.pointerId);cancelAnimationFrame(spin);cancelAnimationFrame(back);ka=clamp(pa(e));place(ka);vel=0;sv.classList.add('on');$('#kalTip').style.opacity=0;drag={arc:1}};
+  const move=e=>{if(ka===null)return;const a=clamp(pa(e));const d=a-ka;rot+=d*2.4;vel=d*2.4;ka=a;place(a);kdraw()};
+  const up=()=>{if(ka===null)return;ka=null;drag=null;sv.classList.remove('on');if(!reduce2)spin=requestAnimationFrame(coast);
+   const f=()=>{const d=MID-cur;if(Math.abs(d)<.002){place(MID);return}place(cur+d*.18);back=requestAnimationFrame(f)};back=requestAnimationFrame(f)};
+  sv.querySelector('.hit').addEventListener('pointerdown',down);kn.addEventListener('pointerdown',down);
+  sv.addEventListener('pointermove',move);sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+  window.addEventListener('pointerup',up);
+  window.addEventListener('pointermove',e=>{if(ka!==null&&!sv.hasPointerCapture?.(e.pointerId))move(e)});
+ }
+}
 $('#kAdd').onclick=()=>{bits.push(mk());if(bits.length>40)bits.shift();kdraw()};
 $('#kShake').onclick=()=>{bits.forEach(b=>{b.r=30+Math.random()*300;b.a=Math.random()*KT;b.sp=Math.random()*Math.PI});kdraw()};
 $('#kReset').onclick=resetK;
